@@ -1,0 +1,14 @@
+name: GNB-1.05 QA approval only
+on:
+  push:
+    branches:
+      - qa/gnb-105-gate-20261207
+permissions: {}
+jobs:
+  approval-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: gnb-105-qa-approval
+    steps:
+      - name: Proof that the protected job was released
+        run: echo GNB_105_QA_APPROVAL_ONLY_NO_DEPLOY
